@@ -112,7 +112,7 @@ const DEFAULT_DATA = {
   ownerWhatsApp: "201202539264",
   shops: [
     {
-      id: "tayeb", name: "الطيب", emoji: "🍗", tag: "مشويات وفراخ", time: "30–45 د", min: 60, fee: 10, phone: "", open: true,
+      id: "tayeb", name: "الطيب", emoji: "🍗", tag: "مشويات وفراخ", time: "30–45", min: 60, fee: 10, phone: "", open: true,
       items: [
         { name: "فرخة مشوية كاملة", price: 180, desc: "مع رز وسلطة", cat: "الفراخ" },
         { name: "نص فرخة مشوية", price: 100, desc: "مع رز", cat: "الفراخ" },
@@ -125,7 +125,7 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      id: "chicken-factor", name: "تشيكن فاكتور", emoji: "🐔", tag: "فراخ مقرمشة", time: "25–40 د", min: 50, fee: 10, phone: "", open: true,
+      id: "chicken-factor", name: "تشيكن فاكتور", emoji: "🐔", tag: "فراخ مقرمشة", time: "25–40", min: 50, fee: 10, phone: "", open: true,
       items: [
         { name: "فرخة مقرمشة كاملة", price: 195, desc: "٨ قطع", cat: "الفراخ" },
         { name: "وجبة ٤ قطع", price: 110, desc: "مع بطاطس وخبز", cat: "الوجبات" },
@@ -139,7 +139,7 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      id: "samir", name: "فرسكة سمير", emoji: "🐟", tag: "سمك ومأكولات بحرية", time: "35–55 د", min: 80, fee: 15, phone: "", open: true,
+      id: "samir", name: "فرسكة سمير", emoji: "🐟", tag: "سمك ومأكولات بحرية", time: "35–55", min: 80, fee: 15, phone: "", open: true,
       items: [
         { name: "سمك بلطي مشوي (كيلو)", price: 160, desc: "طازة من الفرسكة", cat: "السمك" },
         { name: "سمك بلطي مقلي (كيلو)", price: 150, desc: "", cat: "السمك" },
@@ -151,7 +151,7 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      id: "crepe", name: "محل الكريب", emoji: "🥞", tag: "كريب وحلو", time: "20–35 د", min: 40, fee: 10, phone: "201210967650", open: true,
+      id: "crepe", name: "محل الكريب", emoji: "🥞", tag: "كريب وحلو", time: "20–35", min: 40, fee: 10, phone: "201210967650", open: true,
       items: [
         { name: "كريب فراخ", price: 70, desc: "فراخ وصوص وموتزاريلا", cat: "كريب حادق" },
         { name: "كريب لحمة مفرومة", price: 85, desc: "", cat: "كريب حادق" },
@@ -548,7 +548,7 @@ function setS(k, v) {
   saveData();
 }
 function newShop() {
-  const s = normalize({ shops: [{ name: "مطعم جديد", emoji: "🍽️", tag: "أكل", time: "30–45 د", min: 0, fee: 10, phone: "", open: true, items: [] }] }).shops[0];
+  const s = normalize({ shops: [{ name: "مطعم جديد", emoji: "🍽️", tag: "أكل", time: "30–45", min: 0, fee: 10, phone: "", open: true, items: [] }] }).shops[0];
   s.id = uid(); s.items = [];
   data.shops.push(s); saveData();
   state.editShopId = s.id; state.view = "shopedit"; render(); window.scrollTo(0, 0);
