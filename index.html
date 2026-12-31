@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ea580c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>توصيل أبو حماد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%B5%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7f9;color:#111827;direction:rtl;line-height:1.45}
+#app{max-width:560px;margin:0 auto;min-height:100vh;background:#f6f7f9;padding-bottom:110px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:15px}
+.topbar{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(234,88,12,.22)}
+.logo{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:21px;flex:none}
+.topbar .ttl{font-size:17px;font-weight:800;letter-spacing:.2px}
+.topbar .sub{font-size:11px;opacity:.92}
+.topbar .back{margin-inline-start:auto;background:rgba(255,255,255,.2);border-radius:11px;padding:7px 11px;font-size:13px;font-weight:700;color:#fff}
+.search{margin:14px 14px 6px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.search input{border:0;outline:0;flex:1;background:transparent;font-size:15px}
+.sec-title{margin:18px 16px 10px;font-size:14px;font-weight:800;color:#6b7280;display:flex;justify-content:space-between;align-items:center}
+.shops{padding:0 14px;display:grid;gap:12px}
+.shop-card{background:#fff;border-radius:18px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(17,24,39,.06);border:1px solid #f1f2f4}
+.shop-card:active{transform:scale(.99)}
+.shop-ava{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none;background:linear-gradient(145deg,#fff7ed,#fed7aa)}
+.shop-main{flex:1;min-width:0}
+.shop-name{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
+.shop-tag{font-size:12px;color:#6b7280;margin-top:2px}
+.shop-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px;font-size:11px;color:#374151}
+.chip{background:#f3f4f6;border-radius:9px;padding:3px 8px;font-weight:600}
+.chip.green{background:#dcfce7;color:#166534}
+.chip.red{background:#fee2e2;color:#991b1b}
+.badge-new{background:#ea580c;color:#fff;font-size:10px;border-radius:7px;padding:1px 6px;font-weight:700}
+.menu-head{background:#fff;margin:12px 14px 0;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(17,24,39,.06)}
+.menu-head .shop-ava{width:64px;height:64px;font-size:32px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat-pill{white-space:nowrap;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:#374151}
+.cat-pill.on{background:#111827;color:#fff;border-color:#111827}
+.items{padding:6px 14px;display:grid;gap:10px}
+.item{background:#fff;border-radius:16px;padding:12px 13px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 6px rgba(17,24,39,.05);border:1px solid #f1f2f4}
+.item .nm{font-weight:700;font-size:15px}
+.item .ds{font-size:12px;color:#6b7280;margin-top:3px}
+.item .pr{font-size:13px;font-weight:800;color:#ea580c;margin-top:5px}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty button{width:32px;height:32px;border-radius:10px;background:#fff7ed;color:#ea580c;font-size:18px;font-weight:800;display:grid;place-items:center;border:1px solid #fed7aa}
+.qty button.add{background:#ea580c;color:#fff;border-color:#ea580c}
+.qty .n{min-width:16px;text-align:center;font-weight:800}
+.empty{text-align:center;color:#9ca3af;font-size:13px;padding:28px 20px}
+.cartbar{position:fixed;bottom:14px;left:0;right:0;max-width:532px;margin:0 auto;padding:0 14px;z-index:30}
+.cartbar button{width:100%;background:#111827;color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgba(17,24,39,.28)}
+.cartbar .n{background:rgba(255,255,255,.18);border-radius:9px;padding:2px 9px;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:#fff;border-top:1px solid #eceef1;display:flex;z-index:25;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;padding:9px 4px 10px;display:grid;gap:3px;justify-items:center;font-size:11px;font-weight:700;color:#9ca3af}
+.nav button.on{color:#ea580c}
+.nav .ic{font-size:19px}
+.overlay{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fade .16s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 4px;font-size:17px}
+.sheet .sub{font-size:12px;color:#6b7280;margin-bottom:12px}
+.grab{width:44px;height:4px;border-radius:99px;background:#e5e7eb;margin:0 auto 12px}
+.line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #eef0f2}
+.line:last-child{border-bottom:0}
+.line .nm{flex:1;font-size:14px;font-weight:600}
+.line .nm small{display:block;color:#9ca3af;font-size:11px;font-weight:500}
+.tot{display:flex;justify-content:space-between;font-size:13px;color:#374151;padding:5px 0}
+.tot.big{font-size:16px;font-weight:800;color:#111827;border-top:1px solid #eef0f2;margin-top:6px;padding-top:10px}
+.field{margin-top:11px}
+.field label{display:block;font-size:12px;font-weight:700;color:#4b5563;margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid #e5e7eb;border-radius:12px;padding:11px 12px;outline:0;background:#fbfbfc}
+.field input:focus,.field textarea:focus{border-color:#fdba74;background:#fff}
+.field.row{display:flex;gap:10px}
+.field.row>div{flex:1}
+.primary{width:100%;background:#ea580c;color:#fff;border-radius:15px;padding:14px;font-size:15px;font-weight:800;margin-top:14px}
+.primary:disabled{background:#d1d5db}
+.ghost{width:100%;background:#f3f4f6;color:#111827;border-radius:14px;padding:12px;font-size:14px;font-weight:700;margin-top:9px}
+.danger{background:#fee2e2;color:#b91c1c}
+.wa{background:#25d366}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:12px;color:#9a3412;margin-top:12px;line-height:1.5}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.row-actions{display:flex;gap:8px;flex:none}
+.icon-btn{width:34px;height:34px;border-radius:10px;background:#f3f4f6;display:grid;place-items:center;font-size:15px}
+.admin-list{padding:0 14px;display:grid;gap:10px}
+.admin-row{background:#fff;border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;border:1px solid #f1f2f4}
+.admin-row .nm{flex:1;font-size:14px;font-weight:700}
+.admin-row .nm small{display:block;color:#9ca3af;font-size:11px;font-weight:500;margin-top:2px}
+.seg{display:flex;background:#f3f4f6;border-radius:12px;padding:3px;margin:0 14px 6px}
+.seg button{flex:1;padding:8px;border-radius:10px;font-size:13px;font-weight:700;color:#6b7280}
+.seg button.on{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.order-card{background:#fff;border-radius:14px;padding:12px;border:1px solid #f1f2f4}
+.order-card .hd{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
+.order-card .bd{font-size:12px;color:#4b5563;margin-top:6px;white-space:pre-line}
+.order-card .ft{margin-top:8px;font-size:12px;font-weight:800;color:#ea580c}
+textarea.code{font-family:ui-monospace,Menlo,monospace;font-size:11px;direction:ltr;text-align:left;height:110px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ بيانات التطبيق ============ */
+const DEFAULT_DATA = {
+  area: "أبو حماد – الشرقية",
+  ownerWhatsApp: "201202539264",
+  shops: [
+    {
+      id: "tayeb", name: "الطيب", emoji: "🍗", tag: "مشويات وفراخ", time: "30–45 د", min: 60, fee: 10, phone: "", open: true,
+      items: [
+        { name: "فرخة مشوية كاملة", price: 180, desc: "مع رز وسلطة", cat: "الفراخ" },
+        { name: "نص فرخة مشوية", price: 100, desc: "مع رز", cat: "الفراخ" },
+        { name: "كفتة مشوية (كيلو)", price: 320, desc: "لحمة بلدي", cat: "المشويات" },
+        { name: "شيش طاووق (نص كيلو)", price: 150, desc: "", cat: "المشويات" },
+        { name: "رز معمر", price: 30, desc: "طبق", cat: "الإضافات" },
+        { name: "بطاطس محمرة", price: 25, desc: "", cat: "الإضافات" },
+        { name: "سلطة خضراء", price: 20, desc: "", cat: "الإضافات" },
+        { name: "عيش بلدي (٥ أرغفة)", price: 10, desc: "", cat: "الإضافات" }
+      ]
+    },
+    {
+      id: "chicken-factor", name: "تشيكن فاكتور", emoji: "🐔", tag: "فراخ مقرمشة", time: "25–40 د", min: 50, fee: 10, phone: "", open: true,
+      items: [
+        { name: "فرخة مقرمشة كاملة", price: 195, desc: "٨ قطع", cat: "الفراخ" },
+        { name: "وجبة ٤ قطع", price: 110, desc: "مع بطاطس وخبز", cat: "الوجبات" },
+        { name: "ساندوتش تشيكن كلاسيك", price: 60, desc: "قطعة مقرمشة وصوص", cat: "الساندوتشات" },
+        { name: "ساندوتش تشيكن جبنة", price: 75, desc: "جبنة سايحة", cat: "الساندوتشات" },
+        { name: "بطاطس", price: 30, desc: "حجم كبير", cat: "الإضافات" },
+        { name: "تومية", price: 10, desc: "", cat: "الإضافات" },
+        { name: "كولسلو", price: 15, desc: "", cat: "الإضافات" },
+        { name: "رز", price: 25, desc: "", cat: "الإضافات" },
+        { name: "بيبسي ٣٣٠ مل", price: 15, desc: "", cat: "المشروبات" }
+      ]
+    },
+    {
+      id: "samir", name: "فرسكة سمير", emoji: "🐟", tag: "سمك ومأكولات بحرية", time: "35–55 د", min: 80, fee: 15, phone: "", open: true,
+      items: [
+        { name: "سمك بلطي مشوي (كيلو)", price: 160, desc: "طازة من الفرسكة", cat: "السمك" },
+        { name: "سمك بلطي مقلي (كيلو)", price: 150, desc: "", cat: "السمك" },
+        { name: "جمبري (نص كيلو)", price: 180, desc: "مشوي أو مقلي", cat: "السمك" },
+        { name: "رنجة", price: 120, desc: "كيلو", cat: "المملحات" },
+        { name: "رز صيادية", price: 30, desc: "طبق", cat: "الإضافات" },
+        { name: "سلطة خضراء", price: 20, desc: "", cat: "الإضافات" },
+        { name: "طحينة", price: 15, desc: "", cat: "الإضافات" }
+      ]
+    },
+    {
+      id: "crepe", name: "محل الكريب", emoji: "🥞", tag: "كريب وحلو", time: "20–35 د", min: 40, fee: 10, phone: "", open: true,
+      items: [
+        { name: "كريب فراخ", price: 70, desc: "فراخ وصوص وموتزاريلا", cat: "كريب حادق" },
+        { name: "كريب لحمة مفرومة", price: 85, desc: "", cat: "كريب حادق" },
+        { name: "كريب جبنة", price: 55, desc: "٣ أنواع جبنة", cat: "كريب حادق" },
+        { name: "كريب نوتيلا", price: 60, desc: "", cat: "كريب حلو" },
+        { name: "كريب موز وشوكولاتة", price: 65, desc: "", cat: "كريب حلو" },
+        { name: "عصير مانجو", price: 30, desc: "طازج", cat: "المشروبات" }
+      ]
+    }
+  ]
+};
+
+/* ============ حالة ============ */
+const LS = { data: "tawsil_data_v1", cart: "tawsil_cart_v1", orders: "tawsil_orders_v1", form: "tawsil_form_v1" };
+const uid = () => "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const money = n => (Math.round(n * 100) / 100).toLocaleString("ar-EG") + " ج.م";
+const digits = s => String(s || "").replace(/[^0-9]/g, "");
+const LTR = s => '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + s + "</span>";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function normalize(d) {
+  d = d && typeof d === "object" ? d : JSON.parse(JSON.stringify(DEFAULT_DATA));
+  d.area = d.area || DEFAULT_DATA.area;
+  d.ownerWhatsApp = d.ownerWhatsApp || DEFAULT_DATA.ownerWhatsApp;
+  d.shops = (Array.isArray(d.shops) ? d.shops : []).map((s, si) => ({
+    id: s.id || ("s" + si + uid()),
+    name: s.name || "مطعم",
+    emoji: s.emoji || "🍽️",
+    tag: s.tag || "",
+    time: s.time || "30–45 د",
+    min: Number(s.min) || 0,
+    fee: Number(s.fee) || 0,
+    phone: s.phone || "",
+    open: s.open !== false,
+    items: (Array.isArray(s.items) ? s.items : []).map(it => ({
+      id: it.id || uid(),
+      name: it.name || "صنف",
+      price: Number(it.price) || 0,
+      desc: it.desc || "",
+      cat: it.cat || "الأكل"
+    }))
+  }));
+  return d;
+}
+
+let data = normalize(JSON.parse(localStorage.getItem(LS.data) || "null"));
+let cart = JSON.parse(localStorage.getItem(LS.cart) || '{"shopId":null,"lines":[]}');
+if (!cart || !Array.isArray(cart.lines)) cart = { shopId: null, lines: [] };
+let form = JSON.parse(localStorage.getItem(LS.form) || "{}");
+let state = { view: "home", shopId: null, editShopId: null, q: "", cat: "الكل", adminTab: "shops" };
+
+const saveData = () => localStorage.setItem(LS.data, JSON.stringify(data));
+const saveCart = () => localStorage.setItem(LS.cart, JSON.stringify(cart));
+const saveForm = () => localStorage.setItem(LS.form, JSON.stringify(form));
+const shopById = id => data.shops.find(s => s.id === id);
+const cartCount = () => cart.lines.reduce((a, l) => a + l.qty, 0);
+const cartSub = () => cart.lines.reduce((a, l) => a + l.qty * l.price, 0);
+const cartShop = () => (cart.shopId ? shopById(cart.shopId) : null);
+const cartFee = () => (cartShop() ? Number(cartShop().fee) || 0 : 0);
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+/* نسخة أحدث من البيانات على اللينك (لو موجودة) */
+async function pullRemote() {
+  if (localStorage.getItem(LS.data)) return;
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (j && Array.isArray(j.shops) && j.shops.length) {
+      data = normalize(j); saveData(); render();
+    }
+  } catch (e) { /* مفيش data.json، عادي */ }
+}
+
+/* ============ رسم الشاشات ============ */
+function topbar(title, sub, back) {
+  return `<div class="topbar">
+    ${back ? `<button class="back" onclick="${back}">رجوع</button>` : `<div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 17.5h-6M5.5 14V9h4l3 5h3l2-5h2"/><path d="M9 9 7 5H4"/></svg></div>`}
+    <div><div class="ttl">${esc(title)}</div><div class="sub">${esc(sub || "")}</div></div>
+    ${back ? `<div class="logo" style="margin-inline-start:auto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 17.5h-6M5.5 14V9h4l3 5h3l2-5h2"/><path d="M9 9 7 5H4"/></svg></div>` : ""}
+  </div>`;
+}
+function nav(active) {
+  const b = (id, ic, label) => `<button class="${active === id ? "on" : ""}" onclick="go('${id}')"><span class="ic">${ic}</span>${label}</button>`;
+  return `<div class="nav">${b("home", "🏠", "المطاعم")}${b("orders", "🧾", "طلباتي")}${b("admin", "⚙️", "إدارة")}</div>`;
+}
+function cartbar() {
+  if (!cartCount()) return "";
+  return `<div class="cartbar"><button onclick="openCart()">
+    <span>السلة <span class="n">${cartCount()}</span></span>
+    <span>${money(cartSub())} • إتمام الطلب</span>
+  </button></div>`;
+}
+
+function shopsHtml() {
+  const q = state.q.trim();
+  const list = data.shops.filter(s => !q || (s.name + " " + s.tag).toLowerCase().includes(q.toLowerCase()));
+  if (!list.length) return `<div class="empty">مفيش مطعم بالاسم ده.<br>جرّب اسم تاني أو اكتب «فراخ».</div>`;
+  return list.map(s => `<div class="shop-card" onclick="openShop('${s.id}')">
+    <div class="shop-ava">${esc(s.emoji)}</div>
+    <div class="shop-main">
+      <div class="shop-name">${esc(s.name)} ${s.open ? "" : '<span class="chip red">مقفول</span>'}</div>
+      <div class="shop-tag">${esc(s.tag)}</div>
+      <div class="shop-meta">
+        <span class="chip">⏱ ${LTR(esc(s.time))} د</span>
+        <span class="chip">🛵 ${money(s.fee)}</span>
+        <span class="chip">أقل طلب ${money(s.min)}</span>
+      </div>
+    </div>
+  </div>`).join("");
+}
+
+function viewHome() {
+  return `${topbar("توصيل أبو حماد", data.area)}
+  <div class="search"><span>🔎</span><input id="q" placeholder="تدور على مطعم أو أكلة؟" value="${esc(state.q)}" oninput="onSearch(this.value)"></div>
+  <div class="sec-title"><span>مطاعم المنطقة</span><span>${data.shops.length} مطعم</span></div>
+  <div class="shops" id="shoplist">${shopsHtml()}</div>
+  <div class="note" style="margin:16px 14px 0">الطلب بيتبعت على واتساب: بتجهّز طلبك، وبعدين تدوس إرسال في واتساب.</div>
+  ${cartbar()}${nav("home")}`;
+}
+
+function viewShop() {
+  const s = shopById(state.shopId);
+  if (!s) { state.view = "home"; return viewHome(); }
+  const cats = ["الكل", ...Array.from(new Set(s.items.map(i => i.cat)))];
+  const items = s.items.filter(i => state.cat === "الكل" || i.cat === state.cat);
+  return `${topbar(s.name, s.tag, "go('home')")}
+  <div class="menu-head">
+    <div class="shop-ava">${esc(s.emoji)}</div>
+    <div class="shop-main">
+      <div class="shop-name">${esc(s.name)} ${s.open ? '<span class="chip green">مفتوح</span>' : '<span class="chip red">مقفول</span>'}</div>
+      <div class="shop-tag">${esc(s.tag)}</div>
+      <div class="shop-meta">
+        <span class="chip">⏱ ${LTR(esc(s.time))} د</span>
+        <span class="chip">🛵 توصيل ${money(s.fee)}</span>
+        <span class="chip">أقل طلب ${money(s.min)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="cats">${cats.map(c => `<button class="cat-pill ${state.cat === c ? "on" : ""}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join("")}</div>
+  <div class="items">${items.length ? items.map(it => itemRow(s, it)).join("") : '<div class="empty">مفيش أصناف في القسم ده.</div>'}</div>
+  ${cartbar()}${nav("")}`;
+}
+
+function itemRow(s, it) {
+  const line = cart.shopId === s.id ? cart.lines.find(l => l.id === it.id) : null;
+  const qty = line ? line.qty : 0;
+  const ctrl = qty
+    ? `<div class="qty"><button onclick="dec('${it.id}')">−</button><span class="n">${qty}</span><button class="add" onclick="inc('${s.id}','${it.id}')">+</button></div>`
+    : `<div class="qty"><button class="add" onclick="inc('${s.id}','${it.id}')">+</button></div>`;
+  return `<div class="item">
+    <div class="shop-main">
+      <div class="nm">${esc(it.name)}</div>
+      ${it.desc ? `<div class="ds">${esc(it.desc)}</div>` : ""}
+      <div class="pr">${money(it.price)}</div>
+    </div>${ctrl}
+  </div>`;
+}
+
+function viewOrders() {
+  const orders = JSON.parse(localStorage.getItem(LS.orders) || "[]");
+  return `${topbar("طلباتي", "آخر الطلبات اللي بعتها")}
+  <div class="admin-list" style="margin-top:14px">
+    ${orders.length ? orders.map(o => `<div class="order-card">
+      <div class="hd"><span>${esc(o.shop)}</span><span>${money(o.total)}</span></div>
+      <div class="bd">${esc(o.items)}</div>
+      <div class="ft">${esc(o.when)}</div>
+    </div>`).join("") : '<div class="empty">لسه مبعتش طلبات.<br>اختار مطعم وابدأ.</div>'}
+  </div>
+  ${cartbar()}${nav("orders")}`;
+}
+
+/* ============ السلة ============ */
+function inc(shopId, itemId) {
+  const s = shopById(shopId); if (!s) return;
+  const it = s.items.find(i => i.id === itemId); if (!it) return;
+  if (cart.shopId && cart.shopId !== shopId && cart.lines.length) {
+    if (!confirm("السلة فيها أكل من " + (cartShop() ? cartShop().name : "مطعم تاني") + ".\nنفضيها ونبدأ من " + s.name + "؟")) return;
+    cart = { shopId: shopId, lines: [] };
+  }
+  cart.shopId = shopId;
+  const line = cart.lines.find(l => l.id === itemId);
+  if (line) line.qty++;
+  else cart.lines.push({ id: it.id, name: it.name, price: Number(it.price) || 0, qty: 1 });
+  saveCart(); rerender();
+  toast("اتضاف: " + it.name);
+}
+function dec(itemId) {
+  const line = cart.lines.find(l => l.id === itemId); if (!line) return;
+  line.qty--;
+  if (line.qty <= 0) cart.lines = cart.lines.filter(l => l.id !== itemId);
+  if (!cart.lines.length) cart.shopId = null;
+  saveCart(); rerender();
+  if (document.getElementById("cartSheet")) openCart();
+}
+function setCat(c) { state.cat = c; rerender(); }
+function onSearch(v) {
+  state.q = v;
+  const el = document.getElementById("shoplist");
+  if (el) el.innerHTML = shopsHtml();
+}
+function rerender() {
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+function go(v) {
+  state.view = v; state.cat = "الكل";
+  if (v === "admin") state.adminTab = "shops";
+  render(); window.scrollTo(0, 0);
+}
+function openShop(id) { state.shopId = id; state.view = "shop"; state.cat = "الكل"; render(); window.scrollTo(0, 0); }
+function render() {
+  const app = document.getElementById("app");
+  let html = viewHome();
+  if (state.view === "shop") html = viewShop();
+  else if (state.view === "orders") html = viewOrders();
+  else if (state.view === "admin") html = viewAdmin();
+  else if (state.view === "shopedit") html = viewShopEdit();
+  app.innerHTML = html;
+}
+
+/* ============ شيت السلة والطلب ============ */
+function closeSheet(ev) {
+  if (ev && ev.target && ev.target.className && String(ev.target.className).indexOf("overlay") === -1) return;
+  document.getElementById("sheet").innerHTML = "";
+}
+function openCart() {
+  const s = cartShop();
+  if (!s || !cart.lines.length) return;
+  const sub = cartSub(), fee = cartFee(), total = sub + fee;
+  const target = digits(s.phone) || digits(data.ownerWhatsApp);
+  document.getElementById("sheet").innerHTML = `<div class="overlay" onclick="closeSheet(event)"><div class="sheet" id="cartSheet">
+    <div class="grab"></div>
+    <h3>طلبك من ${esc(s.name)}</h3>
+    <div class="sub">راجع الأكل وبعدين كمّل بياناتك.</div>
+    ${cart.lines.map(l => `<div class="line">
+      <div class="nm">${esc(l.name)}<small>${money(l.price)} × ${l.qty}</small></div>
+      <div class="qty"><button onclick="dec('${l.id}')">−</button><span class="n">${l.qty}</span><button class="add" onclick="inc('${s.id}','${l.id}')">+</button></div>
+    </div>`).join("")}
+    <div class="tot"><span>المجموع</span><span>${money(sub)}</span></div>
+    <div class="tot"><span>التوصيل</span><span>${money(fee)}</span></div>
+    <div class="tot big"><span>الإجمالي</span><span>${money(total)}</span></div>
+    ${sub < s.min ? `<div class="note">أقل طلب من ${esc(s.name)} هو ${money(s.min)}. زوّد شوية كمان.</div>` : ""}
+    <div class="field"><label>اسمك</label><input id="f-name" value="${esc(form.name || "")}" placeholder="اكتب اسمك" oninput="setF('name',this.value)"></div>
+    <div class="field"><label>رقم التليفون</label><input id="f-phone" inputmode="tel" value="${esc(form.phone || "")}" placeholder="01xxxxxxxxx" oninput="setF('phone',this.value)"></div>
+    <div class="field"><label>العنوان</label><textarea id="f-addr" rows="2" placeholder="الشارع، علامة مميزة، الدور" oninput="setF('addr',this.value)">${esc(form.addr || "")}</textarea></div>
+    <div class="field"><label>ملاحظات (اختياري)</label><input id="f-note" value="${esc(form.note || "")}" placeholder="مثلاً: تومية زيادة" oninput="setF('note',this.value)"></div>
+    <button class="primary wa" onclick="sendOrder()">📲 ابعت الطلب على واتساب</button>
+    <button class="ghost" onclick="clearCartAsk()">فضّي السلة</button>
+    <div class="note">${s.phone ? "الطلب هيروح للمطعم على واتساب." : "المطعم لسه من غير رقم، فالطلب هيروح لصاحب التطبيق على واتساب."} هيفتح واتساب والرسالة جاهزة، تدوس إرسال وخلاص.</div>
+  </div></div>`;
+}
+function setF(k, v) { form[k] = v; saveForm(); }
+function clearCartAsk() {
+  if (!confirm("نفضي السلة؟")) return;
+  cart = { shopId: null, lines: [] }; saveCart();
+  document.getElementById("sheet").innerHTML = ""; rerender();
+}
+
+/* ============ إرسال الطلب ============ */
+function sendOrder() {
+  const s = cartShop(); if (!s || !cart.lines.length) return;
+  const name = (form.name || "").trim(), phoneRaw = (form.phone || "").trim(), phone = digits(phoneRaw);
+  const addr = (form.addr || "").trim(), note = (form.note || "").trim();
+  if (name.length < 2) return toast("اكتب اسمك الأول");
+  if (phone.length < 10) return toast("رقم التليفون ناقص");
+  if (addr.length < 5) return toast("اكتب العنوان بالتفصيل");
+  const sub = cartSub(), fee = cartFee(), total = sub + fee;
+  const lines = cart.lines.map(l => "• " + l.name + " × " + l.qty + " = " + money(l.price * l.qty)).join("\n");
+  const text = "🛵 طلب جديد – توصيل أبو حماد\n\n"
+    + "🏪 المطعم: " + s.name + "\n"
+    + lines + "\n\n"
+    + "المجموع: " + money(sub) + "\n"
+    + "التوصيل: " + money(fee) + "\n"
+    + "الإجمالي: " + money(total) + "\n\n"
+    + "👤 الاسم: " + name + "\n"
+    + "📞 التليفون: " + phoneRaw + "\n"
+    + "📍 العنوان: " + addr + (note ? "\n📝 ملاحظات: " + note : "") + "\n\n"
+    + "💵 الدفع كاش عند الاستلام";
+  const target = digits(s.phone) || digits(data.ownerWhatsApp);
+  const url = "https://wa.me/" + target + "?text=" + encodeURIComponent(text);
+  const orders = JSON.parse(localStorage.getItem(LS.orders) || "[]");
+  orders.unshift({
+    shop: s.name,
+    items: cart.lines.map(l => l.qty + "× " + l.name).join(" • "),
+    total: total,
+    when: new Date().toLocaleString("ar-EG"),
+    text: text
+  });
+  localStorage.setItem(LS.orders, JSON.stringify(orders.slice(0, 40)));
+  window.open(url, "_blank");
+  cart = { shopId: null, lines: [] }; saveCart();
+  successSheet(s, total, url);
+  render();
+}
+function successSheet(s, total, url) {
+  document.getElementById("sheet").innerHTML = `<div class="overlay" onclick="closeSheet(event)"><div class="sheet">
+    <div class="grab"></div>
+    <div style="text-align:center;font-size:44px">✅</div>
+    <h3 style="text-align:center">طلبك جاهز</h3>
+    <div class="sub" style="text-align:center">${esc(s.name)} • ${money(total)}<br>افتح واتساب ودوس إرسال عشان الطلب يوصل.</div>
+    <button class="primary wa" onclick="window.open('${url}','_blank')">افتح واتساب تاني</button>
+    <button class="ghost" onclick="closeSheet();go('orders')">شوف طلباتي</button>
+  </div></div>`;
+}
+
+/* ============ الإدارة ============ */
+function viewAdmin() {
+  const tab = state.adminTab;
+  let body = "";
+  if (tab === "shops") {
+    body = `<div class="admin-list" style="margin-top:14px">
+      ${data.shops.map(s => `<div class="admin-row">
+        <div class="shop-ava" style="width:42px;height:42px;font-size:22px;border-radius:12px">${esc(s.emoji)}</div>
+        <div class="nm">${esc(s.name)}<small>${s.items.length} صنف • توصيل ${money(s.fee)} • ${s.open ? "مفتوح" : "مقفول"}</small></div>
+        <div class="row-actions">
+          <button class="icon-btn" onclick="editShop('${s.id}')">✏️</button>
+          <button class="icon-btn" onclick="delShop('${s.id}')">🗑️</button>
+        </div>
+      </div>`).join("")}
+    </div>
+    <div style="padding:12px 14px"><button class="primary" onclick="newShop()">＋ ضيف مطعم جديد</button></div>`;
+  } else if (tab === "settings") {
+    body = `<div style="padding:0 14px">
+      <div class="field"><label>رقم واتساب صاحب التطبيق (الطلبات بتيجي عليه)</label>
+        <input inputmode="tel" value="${esc(data.ownerWhatsApp)}" oninput="data.ownerWhatsApp=this.value.replace(/[^0-9]/g,'');saveData()" placeholder="2010xxxxxxxx">
+      </div>
+      <div class="field"><label>اسم المنطقة</label>
+        <input value="${esc(data.area)}" oninput="data.area=this.value;saveData()">
+      </div>
+      <div class="note">اكتب الرقم بالكود الدولي من غير + ومن غير مسافات، مثال: 201012345678.<br>كل مطعم ليه خانة رقم لوحده في شاشة تعديل المطعم. لو الرقم موجود، الطلبات بتروح للمطعم على طول؛ لو فاضي، بتروح لرقمك انت.</div>
+    </div>`;
+  } else {
+    body = `<div style="padding:0 14px">
+      <div class="note">التعديلات بتتحفظ على تليفونك انت بس. عشان تظهر لكل الناس اللي بتفتح اللينك، دوس «انسخ البيانات» وابعت النص لإنستنكت وهو ينزّلها على اللينك.</div>
+      <div class="field"><label>بيانات المطاعم</label><textarea class="code" id="bk">${esc(JSON.stringify(data, null, 1))}</textarea></div>
+      <button class="ghost" onclick="copyData()">📋 انسخ البيانات</button>
+      <button class="ghost" onclick="importData()">⬇️ استرجع من النص</button>
+      <button class="ghost danger" onclick="resetData()">رجّع المطاعم الأصلية</button>
+    </div>`;
+  }
+  return `${topbar("إدارة التطبيق", "ضيف وعدّل المطاعم والأسعار")}
+  <div class="seg" style="margin-top:14px">
+    <button class="${tab === "shops" ? "on" : ""}" onclick="setTab('shops')">المطاعم</button>
+    <button class="${tab === "settings" ? "on" : ""}" onclick="setTab('settings')">الإعدادات</button>
+    <button class="${tab === "backup" ? "on" : ""}" onclick="setTab('backup')">نسخة</button>
+  </div>${body}${cartbar()}${nav("admin")}`;
+}
+function setTab(t) { state.adminTab = t; render(); window.scrollTo(0, 0); }
+
+function viewShopEdit() {
+  const s = shopById(state.editShopId);
+  if (!s) { state.view = "admin"; return viewAdmin(); }
+  return `${topbar("تعديل: " + s.name, "الأصناف والأسعار", "go('admin')")}
+  <div style="padding:14px 14px 0">
+    <div class="field row">
+      <div><label>اسم المطعم</label><input value="${esc(s.name)}" oninput="setS('name',this.value)"></div>
+      <div style="max-width:90px"><label>رمز</label><input value="${esc(s.emoji)}" oninput="setS('emoji',this.value)"></div>
+    </div>
+    <div class="field"><label>نوعه (مثلاً: فراخ مقرمشة)</label><input value="${esc(s.tag)}" oninput="setS('tag',this.value)"></div>
+    <div class="field row">
+      <div><label>وقت التوصيل</label><input value="${esc(s.time)}" oninput="setS('time',this.value)"></div>
+      <div><label>أقل طلب</label><input inputmode="numeric" value="${esc(s.min)}" oninput="setS('min',this.value)"></div>
+    </div>
+    <div class="field row">
+      <div><label>سعر التوصيل</label><input inputmode="numeric" value="${esc(s.fee)}" oninput="setS('fee',this.value)"></div>
+      <div><label>واتساب المطعم (اختياري)</label><input inputmode="tel" value="${esc(s.phone)}" placeholder="2010..." oninput="setS('phone',this.value)"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700">
+      <input type="checkbox" ${s.open ? "checked" : ""} onchange="setS('open',this.checked)"> المطعم مفتوح
+    </label>
+  </div>
+  <div class="sec-title"><span>الأصناف (${s.items.length})</span></div>
+  <div class="admin-list">
+    ${s.items.map(it => `<div class="admin-row">
+      <div class="nm">${esc(it.name)}<small>${esc(it.cat)} • ${money(it.price)}</small></div>
+      <div class="row-actions">
+        <button class="icon-btn" onclick="itemSheet('${it.id}')">✏️</button>
+        <button class="icon-btn" onclick="delItem('${it.id}')">🗑️</button>
+      </div>
+    </div>`).join("")}
+  </div>
+  <div style="padding:12px 14px 20px"><button class="primary" onclick="itemSheet()">＋ ضيف صنف</button></div>`;
+}
+function setS(k, v) {
+  const s = shopById(state.editShopId); if (!s) return;
+  s[k] = (k === "min" || k === "fee") ? (Number(v) || 0) : v;
+  saveData();
+}
+function newShop() {
+  const s = normalize({ shops: [{ name: "مطعم جديد", emoji: "🍽️", tag: "أكل", time: "30–45 د", min: 0, fee: 10, phone: "", open: true, items: [] }] }).shops[0];
+  s.id = uid(); s.items = [];
+  data.shops.push(s); saveData();
+  state.editShopId = s.id; state.view = "shopedit"; render(); window.scrollTo(0, 0);
+  toast("اكتب اسم المطعم والأسعار");
+}
+function editShop(id) { state.editShopId = id; state.view = "shopedit"; render(); window.scrollTo(0, 0); }
+function delShop(id) {
+  const s = shopById(id); if (!s) return;
+  if (!confirm("تحذف " + s.name + "؟")) return;
+  data.shops = data.shops.filter(x => x.id !== id); saveData(); render(); toast("اتحذف");
+}
+function itemSheet(id) {
+  const s = shopById(state.editShopId); if (!s) return;
+  const it = id ? s.items.find(i => i.id === id) : { name: "", price: "", desc: "", cat: "" };
+  document.getElementById("sheet").innerHTML = `<div class="overlay" onclick="closeSheet(event)"><div class="sheet">
+    <div class="grab"></div>
+    <h3>${id ? "تعديل صنف" : "صنف جديد"}</h3>
+    <div class="field"><label>اسم الصنف</label><input id="it-name" value="${esc(it.name)}" placeholder="مثلاً: فرخة مقرمشة"></div>
+    <div class="field row">
+      <div><label>السعر (ج.م)</label><input id="it-price" inputmode="numeric" value="${esc(it.price)}" placeholder="100"></div>
+      <div><label>القسم</label><input id="it-cat" value="${esc(it.cat)}" placeholder="الفراخ"></div>
+    </div>
+    <div class="field"><label>وصف (اختياري)</label><input id="it-desc" value="${esc(it.desc)}" placeholder="مع بطاطس وخبز"></div>
+    <button class="primary" onclick="saveItem(${id ? "'" + id + "'" : "null"})">احفظ الصنف</button>
+    ${id ? `<button class="ghost danger" onclick="delItem('${id}')">احذف الصنف</button>` : ""}
+  </div></div>`;
+}
+function saveItem(id) {
+  const s = shopById(state.editShopId); if (!s) return;
+  const v = k => { const el = document.getElementById(k); return el ? el.value.trim() : ""; };
+  const name = v("it-name"), price = Number(v("it-price")) || 0, desc = v("it-desc"), cat = v("it-cat") || "الأكل";
+  if (!name) return toast("اكتب اسم الصنف");
+  if (id) {
+    const it = s.items.find(i => i.id === id);
+    if (it) { it.name = name; it.price = price; it.desc = desc; it.cat = cat; }
+  } else {
+    s.items.push({ id: uid(), name: name, price: price, desc: desc, cat: cat });
+  }
+  saveData();
+  document.getElementById("sheet").innerHTML = "";
+  render(); toast("اتحفظ ✅");
+}
+function delItem(id) {
+  const s = shopById(state.editShopId); if (!s) return;
+  const it = s.items.find(i => i.id === id); if (!it) return;
+  if (!confirm("تحذف " + it.name + "؟")) return;
+  s.items = s.items.filter(x => x.id !== id);
+  cart.lines = cart.lines.filter(l => l.id !== id);
+  if (!cart.lines.length) cart.shopId = null;
+  saveCart(); saveData();
+  document.getElementById("sheet").innerHTML = "";
+  render(); toast("اتحذف");
+}
+async function copyData() {
+  const txt = JSON.stringify(data, null, 1);
+  try { await navigator.clipboard.writeText(txt); toast("اتنسخ ✅ ابعته في الشات"); }
+  catch (e) {
+    const t = document.getElementById("bk"); if (t) { t.focus(); t.select(); document.execCommand("copy"); toast("اتنسخ"); }
+  }
+}
+function importData() {
+  try {
+    const j = JSON.parse(document.getElementById("bk").value);
+    data = normalize(j); saveData(); render(); toast("البيانات اتحمّلت ✅");
+  } catch (e) { toast("النص مش مظبوط"); }
+}
+function resetData() {
+  if (!confirm("ترجّع المطاعم والأسعار الأصلية؟ التعديلات هتتمسح.")) return;
+  localStorage.removeItem(LS.data);
+  data = normalize(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  saveData(); render(); toast("رجعت للأصل");
+}
+
+/* ============ بدء ============ */
+render();
+pullRemote();
+</script>
+</body>
+</html>
