@@ -174,6 +174,14 @@ const DEFAULT_DATA = {
         { name: "كريب ميكس جبن", desc: "", cat: "كريب حادق" }
       ]
     }
+,
+  {
+    id: "tayz-grill", name: "مطعم الطيظ", emoji: "🍽️", tag: "مشويات وفراخ", time: "30–45", phone: "", open: true,
+    items: [
+      { name: "طيظ مشوي", desc: "", cat: "المشويات" },
+      { name: "طيظ مقلي", desc: "", cat: "المشويات" }
+    ]
+  }
   ]
 };
 const PHOTO_CREDITS = [{"title":"File:Egyptian food Koshary.jpg","author":"Dina Said","source":"https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Kebda Iskandarani( Alexandria Liver) sandowichs.jpg","author":"Dalia fathallah","source":"https://commons.wikimedia.org/wiki/File:Kebda_Iskandarani(_Alexandria_Liver)_sandowichs.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Crispy Chicken Strips - FotoosVanRobin.jpg","author":"FotoosVanRobin","source":"https://zh.wikipedia.org/zh-cn/File:Crispy_Chicken_Strips_-_FotoosVanRobin.jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},{"title":"File:Cold slaw (4235455680).jpg","author":"Glen Edelson from ATLANTA, USA","source":"https://commons.wikimedia.org/wiki/File:Cold_slaw_(4235455680).jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},{"title":"File:Galette de sarrasin.jpg","author":"Melinda Legendre","source":"https://commons.wikimedia.org/wiki/File:Galette_de_sarrasin.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Grilled Tandoori chicken.jpg","author":"Rajeeb Dutta","source":"https://commons.wikimedia.org/wiki/File:Grilled_Tandoori_chicken.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Grilled shrimp with lemon chive rosotto.jpg","author":"Jon Sullivan","source":"https://commons.wikimedia.org/wiki/File:Grilled_shrimp_with_lemon_chive_rosotto.jpg","license":"Public domain","licenseUrl":null},{"title":"File:Grilled Trout Fish with roast potatoes and vegetables.JPG","author":"Shyqo","source":"https://commons.wikimedia.org/wiki/File:Grilled_Trout_Fish_with_roast_potatoes_and_vegetables.JPG","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Kofta.jpg","author":"Rashmeet Kaur","source":"https://commons.wikimedia.org/wiki/File:Kofta.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:A dish of Shish taouk.jpg","author":"Dalia fathallah","source":"https://commons.wikimedia.org/wiki/File:A_dish_of_Shish_taouk.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:081223 fried fish.JPG","author":"Luisfi","source":"https://commons.wikimedia.org/wiki/File:081223_fried_fish.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},{"title":"File:085 Museu d'Història de Catalunya, arengades en sal.JPG","author":"Enfo","source":"https://commons.wikimedia.org/wiki/File:085_Museu_d%27Hist%C3%B2ria_de_Catalunya,_arengades_en_sal.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},{"title":"File:Addendum Fried Chicken (5975971946).jpg","author":"Neil Conway from Oakland, USA","source":"https://commons.wikimedia.org/wiki/File:Addendum_Fried_Chicken_(5975971946).jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},{"title":"File:French fries.jpg","author":"Sidg13","source":"https://commons.wikimedia.org/wiki/File:French_fries.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"}];
@@ -190,7 +198,10 @@ function mergeDefaultItems(raw) {
   d.shops = Array.isArray(d.shops) ? d.shops : [];
   for (const base of DEFAULT_DATA.shops) {
     const target = d.shops.find(shop => shop.id === base.id) || d.shops.find(shop => shop.name === base.name);
-    if (!target) continue;
+    if (!target) {
+      if (base.id === "tayz-grill") d.shops.push(JSON.parse(JSON.stringify(base)));
+      continue;
+    }
     target.items = Array.isArray(target.items) ? target.items : [];
     const names = new Set(target.items.map(item => String(item.name || "").trim()));
     for (const item of base.items) {
@@ -363,7 +374,9 @@ const ITEM_VISUALS = {
   "crepe|عصير مانجو": { e: "🥭" },
   "crepe|كريب استربس": { e: "🫔" },
   "crepe|كريب كفته": { e: "🍖" },
-  "crepe|كريب ميكس جبن": { e: "🧆" }
+  "crepe|كريب ميكس جبن": { e: "🧆" },
+  "tayz-grill|طيظ مشوي": { e: "🔥" },
+  "tayz-grill|طيظ مقلي": { e: "🍳" },
 };
 function itemVisual(shop, item) {
   const key = ((shop && shop.id) || "") + "|" + String((item && item.name) || "").trim();
