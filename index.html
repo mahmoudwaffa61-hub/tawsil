@@ -43,9 +43,18 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .cat-pill.on{background:#111827;color:#fff;border-color:#111827}
 .items{padding:6px 14px;display:grid;gap:10px}
 .item{background:#fff;border-radius:16px;padding:12px 13px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 6px rgba(17,24,39,.05);border:1px solid #f1f2f4}
+.item .shop-main{flex:1;min-width:0}
+.item-visual{width:64px;height:64px;flex:none;border-radius:13px;border:1px solid #f1f2f4;background:#f9fafb;display:grid;place-items:center;overflow:hidden;font-size:30px}
+.item-photo{object-fit:contain}
+.item-emoji{line-height:1}
+.item-visual[hidden]{display:none!important}
+.menu-disclaimer{margin:12px 14px 0}
+.photo-credits{margin:4px 14px 20px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:9px 11px;font-size:11px;color:#6b7280}
+.photo-credits summary{font-weight:700;color:#4b5563;cursor:pointer}
+.photo-credits ul{margin:8px 0;padding-inline-start:18px;display:grid;gap:6px}
+.photo-credits a{color:#b45309;text-decoration:underline}
 .item .nm{font-weight:700;font-size:15px}
 .item .ds{font-size:12px;color:#6b7280;margin-top:3px}
-.item .pr{font-size:13px;font-weight:800;color:#ea580c;margin-top:5px}
 .qty{display:flex;align-items:center;gap:8px;flex:none}
 .qty button{width:32px;height:32px;border-radius:10px;background:#fff7ed;color:#ea580c;font-size:18px;font-weight:800;display:grid;place-items:center;border:1px solid #fed7aa}
 .qty button.add{background:#ea580c;color:#fff;border-color:#ea580c}
@@ -69,8 +78,6 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .line:last-child{border-bottom:0}
 .line .nm{flex:1;font-size:14px;font-weight:600}
 .line .nm small{display:block;color:#9ca3af;font-size:11px;font-weight:500}
-.tot{display:flex;justify-content:space-between;font-size:13px;color:#374151;padding:5px 0}
-.tot.big{font-size:16px;font-weight:800;color:#111827;border-top:1px solid #eef0f2;margin-top:6px;padding-top:10px}
 .field{margin-top:11px}
 .field label{display:block;font-size:12px;font-weight:700;color:#4b5563;margin-bottom:5px}
 .field input,.field textarea{width:100%;border:1px solid #e5e7eb;border-radius:12px;padding:11px 12px;outline:0;background:#fbfbfc}
@@ -112,105 +119,127 @@ const DEFAULT_DATA = {
   ownerWhatsApp: "201202539264",
   shops: [
     {
-      id: "tayeb", name: "الطيب", emoji: "🍗", tag: "مشويات وفراخ", time: "30–45", min: 60, fee: 10, phone: "", open: true,
+      id: "tayeb", name: "الطيب", emoji: "🍗", tag: "مشويات وفراخ", time: "30–45", phone: "", open: true,
       items: [
-        { name: "فرخة مشوية كاملة", price: 180, desc: "مع رز وسلطة", cat: "الفراخ" },
-        { name: "نص فرخة مشوية", price: 100, desc: "مع رز", cat: "الفراخ" },
-        { name: "كفتة مشوية (كيلو)", price: 320, desc: "لحمة بلدي", cat: "المشويات" },
-        { name: "شيش طاووق (نص كيلو)", price: 150, desc: "", cat: "المشويات" },
-        { name: "رز معمر", price: 30, desc: "طبق", cat: "الإضافات" },
-        { name: "بطاطس محمرة", price: 25, desc: "", cat: "الإضافات" },
-        { name: "سلطة خضراء", price: 20, desc: "", cat: "الإضافات" },
-        { name: "عيش بلدي (٥ أرغفة)", price: 10, desc: "", cat: "الإضافات" }
+        { name: "فرخة مشوية كاملة", desc: "مع رز وسلطة", cat: "الفراخ" },
+        { name: "نص فرخة مشوية", desc: "مع رز", cat: "الفراخ" },
+        { name: "كفتة مشوية (كيلو)", desc: "لحمة بلدي", cat: "المشويات" },
+        { name: "شيش طاووق (نص كيلو)", desc: "", cat: "المشويات" },
+        { name: "رز معمر", desc: "طبق", cat: "الإضافات" },
+        { name: "بطاطس محمرة", desc: "", cat: "الإضافات" },
+        { name: "سلطة خضراء", desc: "", cat: "الإضافات" },
+        { name: "عيش بلدي (٥ أرغفة)", desc: "", cat: "الإضافات" },
+        { name: "كبدة", desc: "", cat: "المشويات" },
+        { name: "كشري", desc: "", cat: "الأطباق" }
       ]
     },
     {
-      id: "chicken-factor", name: "تشيكن فاكتور", emoji: "🐔", tag: "فراخ مقرمشة", time: "25–40", min: 50, fee: 10, phone: "", open: true,
+      id: "chicken-factor", name: "تشيكن فاكتور", emoji: "🐔", tag: "فراخ مقرمشة", time: "25–40", phone: "", open: true,
       items: [
-        { name: "فرخة مقرمشة كاملة", price: 195, desc: "٨ قطع", cat: "الفراخ" },
-        { name: "وجبة ٤ قطع", price: 110, desc: "مع بطاطس وخبز", cat: "الوجبات" },
-        { name: "ساندوتش تشيكن كلاسيك", price: 60, desc: "قطعة مقرمشة وصوص", cat: "الساندوتشات" },
-        { name: "ساندوتش تشيكن جبنة", price: 75, desc: "جبنة سايحة", cat: "الساندوتشات" },
-        { name: "بطاطس", price: 30, desc: "حجم كبير", cat: "الإضافات" },
-        { name: "تومية", price: 10, desc: "", cat: "الإضافات" },
-        { name: "كولسلو", price: 15, desc: "", cat: "الإضافات" },
-        { name: "رز", price: 25, desc: "", cat: "الإضافات" },
-        { name: "بيبسي ٣٣٠ مل", price: 15, desc: "", cat: "المشروبات" }
+        { name: "فرخة مقرمشة كاملة", desc: "٨ قطع", cat: "الفراخ" },
+        { name: "وجبة ٤ قطع", desc: "مع بطاطس وخبز", cat: "الوجبات" },
+        { name: "ساندوتش تشيكن كلاسيك", desc: "قطعة مقرمشة وصوص", cat: "الساندوتشات" },
+        { name: "ساندوتش تشيكن جبنة", desc: "جبنة سايحة", cat: "الساندوتشات" },
+        { name: "بطاطس", desc: "حجم كبير", cat: "الإضافات" },
+        { name: "تومية", desc: "", cat: "الإضافات" },
+        { name: "كولسلو", desc: "", cat: "الإضافات" },
+        { name: "رز", desc: "", cat: "الإضافات" },
+        { name: "بيبسي ٣٣٠ مل", desc: "", cat: "المشروبات" },
+        { name: "فراخ قطع", desc: "", cat: "الوجبات" }
       ]
     },
     {
-      id: "samir", name: "فرسكة سمير", emoji: "🐟", tag: "سمك ومأكولات بحرية", time: "35–55", min: 80, fee: 15, phone: "", open: true,
+      id: "samir", name: "فرسكة سمير", emoji: "🐟", tag: "سمك ومأكولات بحرية", time: "35–55", phone: "", open: true,
       items: [
-        { name: "سمك بلطي مشوي (كيلو)", price: 160, desc: "طازة من الفرسكة", cat: "السمك" },
-        { name: "سمك بلطي مقلي (كيلو)", price: 150, desc: "", cat: "السمك" },
-        { name: "جمبري (نص كيلو)", price: 180, desc: "مشوي أو مقلي", cat: "السمك" },
-        { name: "رنجة", price: 120, desc: "كيلو", cat: "المملحات" },
-        { name: "رز صيادية", price: 30, desc: "طبق", cat: "الإضافات" },
-        { name: "سلطة خضراء", price: 20, desc: "", cat: "الإضافات" },
-        { name: "طحينة", price: 15, desc: "", cat: "الإضافات" }
+        { name: "سمك بلطي مشوي (كيلو)", desc: "طازة من الفرسكة", cat: "السمك" },
+        { name: "سمك بلطي مقلي (كيلو)", desc: "", cat: "السمك" },
+        { name: "جمبري (نص كيلو)", desc: "مشوي أو مقلي", cat: "السمك" },
+        { name: "رنجة", desc: "كيلو", cat: "المملحات" },
+        { name: "رز صيادية", desc: "طبق", cat: "الإضافات" },
+        { name: "سلطة خضراء", desc: "", cat: "الإضافات" },
+        { name: "طحينة", desc: "", cat: "الإضافات" }
       ]
     },
     {
-      id: "crepe", name: "محل الكريب", emoji: "🥞", tag: "كريب وحلو", time: "20–35", min: 40, fee: 10, phone: "201210967650", open: true,
+      id: "crepe", name: "محل الكريب", emoji: "🥞", tag: "كريب وحلو", time: "20–35", phone: "201210967650", open: true,
       items: [
-        { name: "كريب فراخ", price: 70, desc: "فراخ وصوص وموتزاريلا", cat: "كريب حادق" },
-        { name: "كريب لحمة مفرومة", price: 85, desc: "", cat: "كريب حادق" },
-        { name: "كريب جبنة", price: 55, desc: "٣ أنواع جبنة", cat: "كريب حادق" },
-        { name: "كريب نوتيلا", price: 60, desc: "", cat: "كريب حلو" },
-        { name: "كريب موز وشوكولاتة", price: 65, desc: "", cat: "كريب حلو" },
-        { name: "عصير مانجو", price: 30, desc: "طازج", cat: "المشروبات" }
+        { name: "كريب فراخ", desc: "فراخ وصوص وموتزاريلا", cat: "كريب حادق" },
+        { name: "كريب لحمة مفرومة", desc: "", cat: "كريب حادق" },
+        { name: "كريب جبنة", desc: "٣ أنواع جبنة", cat: "كريب حادق" },
+        { name: "كريب نوتيلا", desc: "", cat: "كريب حلو" },
+        { name: "كريب موز وشوكولاتة", desc: "", cat: "كريب حلو" },
+        { name: "عصير مانجو", desc: "طازج", cat: "المشروبات" },
+        { name: "كريب استربس", desc: "", cat: "كريب حادق" },
+        { name: "كريب كفته", desc: "", cat: "كريب حادق" },
+        { name: "كريب ميكس جبن", desc: "", cat: "كريب حادق" }
       ]
     }
   ]
 };
+const PHOTO_CREDITS = [{"title":"File:Egyptian food Koshary.jpg","author":"Dina Said","source":"https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Kebda Iskandarani( Alexandria Liver) sandowichs.jpg","author":"Dalia fathallah","source":"https://commons.wikimedia.org/wiki/File:Kebda_Iskandarani(_Alexandria_Liver)_sandowichs.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Crispy Chicken Strips - FotoosVanRobin.jpg","author":"FotoosVanRobin","source":"https://zh.wikipedia.org/zh-cn/File:Crispy_Chicken_Strips_-_FotoosVanRobin.jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},{"title":"File:Cold slaw (4235455680).jpg","author":"Glen Edelson from ATLANTA, USA","source":"https://commons.wikimedia.org/wiki/File:Cold_slaw_(4235455680).jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},{"title":"File:Galette de sarrasin.jpg","author":"Melinda Legendre","source":"https://commons.wikimedia.org/wiki/File:Galette_de_sarrasin.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Grilled Tandoori chicken.jpg","author":"Rajeeb Dutta","source":"https://commons.wikimedia.org/wiki/File:Grilled_Tandoori_chicken.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"File:Grilled shrimp with lemon chive rosotto.jpg","author":"Jon Sullivan","source":"https://commons.wikimedia.org/wiki/File:Grilled_shrimp_with_lemon_chive_rosotto.jpg","license":"Public domain","licenseUrl":null},{"title":"File:Grilled Trout Fish with roast potatoes and vegetables.JPG","author":"Shyqo","source":"https://commons.wikimedia.org/wiki/File:Grilled_Trout_Fish_with_roast_potatoes_and_vegetables.JPG","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}];
 
 /* ============ حالة ============ */
 const LS = { data: "tawsil_data_v1", cart: "tawsil_cart_v1", orders: "tawsil_orders_v1", form: "tawsil_form_v1" };
 const uid = () => "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const money = n => (Math.round(n * 100) / 100).toLocaleString("ar-EG") + " ج.م";
 const digits = s => String(s || "").replace(/[^0-9]/g, "");
 const LTR = s => '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + s + "</span>";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+function mergeDefaultItems(raw) {
+  const d = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+  d.shops = Array.isArray(d.shops) ? d.shops : [];
+  for (const base of DEFAULT_DATA.shops) {
+    const target = d.shops.find(shop => shop.id === base.id) || d.shops.find(shop => shop.name === base.name);
+    if (!target) continue;
+    target.items = Array.isArray(target.items) ? target.items : [];
+    const names = new Set(target.items.map(item => String(item.name || "").trim()));
+    for (const item of base.items) {
+      const name = String(item.name || "").trim();
+      if (name && !names.has(name)) {
+        target.items.push({ ...item });
+        names.add(name);
+      }
+    }
+  }
+  return d;
+}
 function normalize(d) {
   d = d && typeof d === "object" ? d : JSON.parse(JSON.stringify(DEFAULT_DATA));
   d.area = d.area || DEFAULT_DATA.area;
   d.ownerWhatsApp = d.ownerWhatsApp || DEFAULT_DATA.ownerWhatsApp;
-  d.shops = (Array.isArray(d.shops) ? d.shops : []).map((s, si) => ({
-    id: s.id || ("s" + si + uid()),
-    name: s.name || "مطعم",
-    emoji: s.emoji || "🍽️",
-    tag: s.tag || "",
-    time: s.time || "30–45 د",
-    min: Number(s.min) || 0,
-    fee: Number(s.fee) || 0,
-    phone: s.phone || "",
-    open: s.open !== false,
-    items: (Array.isArray(s.items) ? s.items : []).map(it => ({
-      id: it.id || uid(),
-      name: it.name || "صنف",
-      price: Number(it.price) || 0,
-      desc: it.desc || "",
-      cat: it.cat || "الأكل"
+  d.shops = (Array.isArray(d.shops) ? d.shops : []).map((shop, si) => ({
+    id: shop.id || ("s" + si + uid()),
+    name: shop.name || "مطعم",
+    emoji: shop.emoji || "🍽️",
+    tag: shop.tag || "",
+    time: shop.time || "30–45 د",
+    phone: shop.phone || "",
+    open: shop.open !== false,
+    items: (Array.isArray(shop.items) ? shop.items : []).map(item => ({
+      id: item.id || uid(),
+      name: item.name || "صنف",
+      desc: item.desc || "",
+      cat: item.cat || "الأكل"
     }))
   }));
   return d;
 }
 
-let data = normalize(JSON.parse(localStorage.getItem(LS.data) || "null"));
+const savedData = JSON.parse(localStorage.getItem(LS.data) || "null");
+let data = normalize(mergeDefaultItems(savedData));
 let cart = JSON.parse(localStorage.getItem(LS.cart) || '{"shopId":null,"lines":[]}');
 if (!cart || !Array.isArray(cart.lines)) cart = { shopId: null, lines: [] };
+cart.lines = cart.lines.map(line => ({ id: line.id, name: line.name || "صنف", qty: Math.max(1, Number(line.qty) || 1) }));
 let form = JSON.parse(localStorage.getItem(LS.form) || "{}");
 let state = { view: "home", shopId: null, editShopId: null, q: "", cat: "الكل", adminTab: "shops" };
 
 const saveData = () => localStorage.setItem(LS.data, JSON.stringify(data));
 const saveCart = () => localStorage.setItem(LS.cart, JSON.stringify(cart));
 const saveForm = () => localStorage.setItem(LS.form, JSON.stringify(form));
+if (savedData) { saveData(); saveCart(); }
 const shopById = id => data.shops.find(s => s.id === id);
 const cartCount = () => cart.lines.reduce((a, l) => a + l.qty, 0);
-const cartSub = () => cart.lines.reduce((a, l) => a + l.qty * l.price, 0);
 const cartShop = () => (cart.shopId ? shopById(cart.shopId) : null);
-const cartFee = () => (cartShop() ? Number(cartShop().fee) || 0 : 0);
 
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -226,7 +255,7 @@ async function pullRemote() {
     if (!r.ok) return;
     const j = await r.json();
     if (j && Array.isArray(j.shops) && j.shops.length) {
-      data = normalize(j); saveData(); render();
+      data = normalize(mergeDefaultItems(j)); saveData(); render();
     }
   } catch (e) { /* مفيش data.json، عادي */ }
 }
@@ -247,23 +276,22 @@ function cartbar() {
   if (!cartCount()) return "";
   return `<div class="cartbar"><button onclick="openCart()">
     <span>السلة <span class="n">${cartCount()}</span></span>
-    <span>${money(cartSub())} • إتمام الطلب</span>
+    <span>راجع الطلب • إتمام</span>
   </button></div>`;
 }
 
 function shopsHtml() {
   const q = state.q.trim();
-  const list = data.shops.filter(s => !q || (s.name + " " + s.tag).toLowerCase().includes(q.toLowerCase()));
+  const list = data.shops.filter(shop => !q || (shop.name + " " + shop.tag).toLowerCase().includes(q.toLowerCase()));
   if (!list.length) return `<div class="empty">مفيش مطعم بالاسم ده.<br>جرّب اسم تاني أو اكتب «فراخ».</div>`;
-  return list.map(s => `<button class="shop-card" onclick="openShop('${s.id}')">
-    <div class="shop-ava">${esc(s.emoji)}</div>
+  return list.map(shop => `<button class="shop-card" onclick="openShop('${shop.id}')">
+    <div class="shop-ava">${esc(shop.emoji)}</div>
     <div class="shop-main">
-      <div class="shop-name">${esc(s.name)} ${s.open ? "" : '<span class="chip red">مقفول</span>'}</div>
-      <div class="shop-tag">${esc(s.tag)}</div>
+      <div class="shop-name">${esc(shop.name)} ${shop.open ? "" : '<span class="chip red">مقفول</span>'}</div>
+      <div class="shop-tag">${esc(shop.tag)}</div>
       <div class="shop-meta">
-        <span class="chip">⏱ ${LTR(esc(s.time))} د</span>
-        <span class="chip">🛵 ${money(s.fee)}</span>
-        <span class="chip">أقل طلب ${money(s.min)}</span>
+        <span class="chip">⏱ ${LTR(esc(shop.time))} د</span>
+        <span class="chip">${shop.open ? "مفتوح" : "مقفول"}</span>
       </div>
     </div>
   </button>`).join("");
@@ -279,51 +307,95 @@ function viewHome() {
 }
 
 function viewShop() {
-  const s = shopById(state.shopId);
-  if (!s) { state.view = "home"; return viewHome(); }
-  const cats = ["الكل", ...Array.from(new Set(s.items.map(i => i.cat)))];
-  const items = s.items.filter(i => state.cat === "الكل" || i.cat === state.cat);
-  return `${topbar(s.name, s.tag, "go('home')")}
+  const shop = shopById(state.shopId);
+  if (!shop) { state.view = "home"; return viewHome(); }
+  const cats = ["الكل", ...Array.from(new Set(shop.items.map(item => item.cat)))];
+  const items = shop.items.filter(item => state.cat === "الكل" || item.cat === state.cat);
+  return `${topbar(shop.name, shop.tag, "go('home')")}
   <div class="menu-head">
-    <div class="shop-ava">${esc(s.emoji)}</div>
+    <div class="shop-ava">${esc(shop.emoji)}</div>
     <div class="shop-main">
-      <div class="shop-name">${esc(s.name)} ${s.open ? '<span class="chip green">مفتوح</span>' : '<span class="chip red">مقفول</span>'}</div>
-      <div class="shop-tag">${esc(s.tag)}</div>
-      <div class="shop-meta">
-        <span class="chip">⏱ ${LTR(esc(s.time))} د</span>
-        <span class="chip">🛵 توصيل ${money(s.fee)}</span>
-        <span class="chip">أقل طلب ${money(s.min)}</span>
-      </div>
+      <div class="shop-name">${esc(shop.name)} ${shop.open ? '<span class="chip green">مفتوح</span>' : '<span class="chip red">مقفول</span>'}</div>
+      <div class="shop-tag">${esc(shop.tag)}</div>
+      <div class="shop-meta"><span class="chip">⏱ ${LTR(esc(shop.time))} د</span></div>
     </div>
   </div>
-  <div class="cats">${cats.map(c => `<button class="cat-pill ${state.cat === c ? "on" : ""}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join("")}</div>
-  <div class="items">${items.length ? items.map(it => itemRow(s, it)).join("") : '<div class="empty">مفيش أصناف في القسم ده.</div>'}</div>
+  <div class="note menu-disclaimer">اسأل المطعم عن السعر عند الطلب. الصور عامة للتوضيح وليست صورًا رسمية للمطاعم.</div>
+  <div class="cats">${cats.map(category => `<button class="cat-pill ${state.cat === category ? "on" : ""}" onclick="setCat('${esc(category)}')">${esc(category)}</button>`).join("")}</div>
+  <div class="items">${items.length ? items.map(item => itemRow(shop, item)).join("") : '<div class="empty">مفيش أصناف في القسم ده.</div>'}</div>
+  ${photoCredits()}
   ${cartbar()}${nav("")}`;
 }
-
-function itemRow(s, it) {
-  const line = cart.shopId === s.id ? cart.lines.find(l => l.id === it.id) : null;
+function itemImage(item) {
+  const name = String(item.name || "");
+  if (name.includes("كشري")) return "koshari.jpg";
+  if (name.includes("كبدة")) return "kebda.jpg";
+  if (name.includes("كولسلو")) return "coleslaw.jpg";
+  if (name.includes("جمبري")) return "shrimp.jpg";
+  if (name.includes("سمك") || name.includes("رنجة")) return "fish.jpg";
+  if (name.includes("كريب")) {
+    if (name.includes("نوتيلا") || name.includes("موز وشوكولاتة")) return "";
+    return "crepe.jpg";
+  }
+  if (name.includes("مشوية")) return "grilled-chicken.jpg";
+  if (name.includes("فراخ") || name.includes("فرخة") || name.includes("تشيكن")) return "chicken-strips.jpg";
+  return "";
+}
+function itemEmoji(item) {
+  const name = String(item.name || "");
+  if (name.includes("كشري") || name.includes("رز")) return "🍚";
+  if (name.includes("كبدة") || name.includes("لحمة") || name.includes("كفتة")) return "🍖";
+  if (name.includes("تومية") || name.includes("طحينة")) return "🥣";
+  if (name.includes("كولسلو") || name.includes("سلطة")) return "🥗";
+  if (name.includes("بطاطس")) return "🍟";
+  if (name.includes("فراخ") || name.includes("فرخة") || name.includes("تشيكن")) return "🍗";
+  if (name.includes("سمك") || name.includes("رنجة")) return "🐟";
+  if (name.includes("جمبري")) return "🍤";
+  if (name.includes("كريب")) return "🥞";
+  if (name.includes("نوتيلا") || name.includes("شوكولاتة")) return "🍫";
+  if (name.includes("موز")) return "🍌";
+  if (name.includes("عصير") || name.includes("بيبسي")) return "🥤";
+  if (name.includes("عيش")) return "🫓";
+  if (name.includes("شيش")) return "🍢";
+  return "🍽️";
+}
+function photoCredits() {
+  const rows = PHOTO_CREDITS.map(credit => {
+    const source = `<a href="${esc(credit.source)}" target="_blank" rel="noopener noreferrer">${esc(credit.title)}</a>`;
+    const license = credit.licenseUrl
+      ? `<a href="${esc(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(credit.license)}</a>`
+      : esc(credit.license);
+    return `<li>${source} — ${esc(credit.author)}، ${license}</li>`;
+  }).join("");
+  return `<details class="photo-credits"><summary>مصادر الصور والتراخيص</summary><ul>${rows}</ul><small>الصور توضيحية عامة وليست صورًا رسمية للمطاعم.</small></details>`;
+}
+function itemRow(shop, item) {
+  const line = cart.shopId === shop.id ? cart.lines.find(entry => entry.id === item.id) : null;
   const qty = line ? line.qty : 0;
-  const ctrl = qty
-    ? `<div class="qty"><button onclick="dec('${it.id}')">−</button><span class="n">${qty}</span><button class="add" onclick="inc('${s.id}','${it.id}')">+</button></div>`
-    : `<div class="qty"><button class="add" onclick="inc('${s.id}','${it.id}')">+</button></div>`;
+  const controls = qty
+    ? `<div class="qty"><button onclick="dec('${item.id}')">−</button><span class="n">${qty}</span><button class="add" onclick="inc('${shop.id}','${item.id}')">+</button></div>`
+    : `<div class="qty"><button class="add" onclick="inc('${shop.id}','${item.id}')">+</button></div>`;
+  const photo = itemImage(item);
+  const emoji = itemEmoji(item);
+  const visual = photo
+    ? `<img class="item-visual item-photo" src="${photo}" alt="صورة توضيحية لـ ${esc(item.name)}" loading="lazy" decoding="async" width="64" height="64" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="item-visual item-emoji" aria-label="صورة توضيحية لـ ${esc(item.name)}" hidden>${emoji}</span>`
+    : `<span class="item-visual item-emoji" role="img" aria-label="صورة توضيحية لـ ${esc(item.name)}">${emoji}</span>`;
   return `<div class="item">
+    ${visual}
     <div class="shop-main">
-      <div class="nm">${esc(it.name)}</div>
-      ${it.desc ? `<div class="ds">${esc(it.desc)}</div>` : ""}
-      <div class="pr">${money(it.price)}</div>
-    </div>${ctrl}
+      <div class="nm">${esc(item.name)}</div>
+      ${item.desc ? `<div class="ds">${esc(item.desc)}</div>` : ""}
+    </div>${controls}
   </div>`;
 }
-
 function viewOrders() {
   const orders = JSON.parse(localStorage.getItem(LS.orders) || "[]");
   return `${topbar("طلباتي", "آخر الطلبات اللي بعتها")}
   <div class="admin-list" style="margin-top:14px">
-    ${orders.length ? orders.map(o => `<div class="order-card">
-      <div class="hd"><span>${esc(o.shop)}</span><span>${money(o.total)}</span></div>
-      <div class="bd">${esc(o.items)}</div>
-      <div class="ft">${esc(o.when)}</div>
+    ${orders.length ? orders.map(order => `<div class="order-card">
+      <div class="hd"><span>${esc(order.shop)}</span></div>
+      <div class="bd">${esc(order.items)}</div>
+      <div class="ft">${esc(order.when)}</div>
     </div>`).join("") : '<div class="empty">لسه مبعتش طلبات.<br>اختار مطعم وابدأ.</div>'}
   </div>
   ${cartbar()}${nav("orders")}`;
@@ -340,7 +412,7 @@ function inc(shopId, itemId) {
   cart.shopId = shopId;
   const line = cart.lines.find(l => l.id === itemId);
   if (line) line.qty++;
-  else cart.lines.push({ id: it.id, name: it.name, price: Number(it.price) || 0, qty: 1 });
+  else cart.lines.push({ id: it.id, name: it.name, qty: 1 });
   saveCart(); rerender();
   toast("اتضاف: " + it.name);
 }
@@ -385,31 +457,27 @@ function closeSheet(ev) {
   document.getElementById("sheet").innerHTML = "";
 }
 function openCart() {
-  const s = cartShop();
-  if (!s || !cart.lines.length) return;
-  const sub = cartSub(), fee = cartFee(), total = sub + fee;
-  const target = digits(s.phone) || digits(data.ownerWhatsApp);
+  const shop = cartShop();
+  if (!shop || !cart.lines.length) return;
+  const target = digits(shop.phone) || digits(data.ownerWhatsApp);
   document.getElementById("sheet").innerHTML = `<div class="overlay" onclick="closeSheet(event)"><div class="sheet" id="cartSheet">
     <div class="grab"></div>
-    <h3>طلبك من ${esc(s.name)}</h3>
-    <div class="sub">راجع الأكل وبعدين كمّل بياناتك.</div>
-    ${cart.lines.map(l => `<div class="line">
-      <div class="nm">${esc(l.name)}<small>${money(l.price)} × ${l.qty}</small></div>
-      <div class="qty"><button onclick="dec('${l.id}')">−</button><span class="n">${l.qty}</span><button class="add" onclick="inc('${s.id}','${l.id}')">+</button></div>
+    <h3>طلبك من ${esc(shop.name)}</h3>
+    <div class="sub">راجع الأصناف والكميات وبعدين كمّل بياناتك.</div>
+    ${cart.lines.map(line => `<div class="line">
+      <div class="nm">${esc(line.name)}<small>الكمية: ${line.qty}</small></div>
+      <div class="qty"><button onclick="dec('${line.id}')">−</button><span class="n">${line.qty}</span><button class="add" onclick="inc('${shop.id}','${line.id}')">+</button></div>
     </div>`).join("")}
-    <div class="tot"><span>المجموع</span><span>${money(sub)}</span></div>
-    <div class="tot"><span>التوصيل</span><span>${money(fee)}</span></div>
-    <div class="tot big"><span>الإجمالي</span><span>${money(total)}</span></div>
-    ${sub < s.min ? `<div class="note">أقل طلب من ${esc(s.name)} هو ${money(s.min)}. زوّد شوية كمان.</div>` : ""}
     <div class="field"><label>اسمك</label><input id="f-name" value="${esc(form.name || "")}" placeholder="اكتب اسمك" oninput="setF('name',this.value)"></div>
     <div class="field"><label>رقم التليفون</label><input id="f-phone" inputmode="tel" value="${esc(form.phone || "")}" placeholder="01xxxxxxxxx" oninput="setF('phone',this.value)"></div>
     <div class="field"><label>العنوان</label><textarea id="f-addr" rows="2" placeholder="الشارع، علامة مميزة، الدور" oninput="setF('addr',this.value)">${esc(form.addr || "")}</textarea></div>
     <div class="field"><label>ملاحظات (اختياري)</label><input id="f-note" value="${esc(form.note || "")}" placeholder="مثلاً: تومية زيادة" oninput="setF('note',this.value)"></div>
     <button class="primary wa" onclick="sendOrder()">📲 ابعت الطلب على واتساب</button>
     <button class="ghost" onclick="clearCartAsk()">فضّي السلة</button>
-    <div class="note">${s.phone ? "الطلب هيروح للمطعم على واتساب." : "المطعم لسه من غير رقم، فالطلب هيروح لصاحب التطبيق على واتساب."} هيفتح واتساب والرسالة جاهزة، تدوس إرسال وخلاص.</div>
+    <div class="note">${shop.phone ? "الطلب هيروح للمطعم على واتساب." : "المطعم لسه من غير رقم، فالطلب هيروح لصاحب التطبيق على واتساب."} هيفتح واتساب والرسالة جاهزة، تدوس إرسال وخلاص.</div>
   </div></div>`;
 }
+
 function setF(k, v) { form[k] = v; saveForm(); }
 function clearCartAsk() {
   if (!confirm("نفضي السلة؟")) return;
@@ -419,46 +487,40 @@ function clearCartAsk() {
 
 /* ============ إرسال الطلب ============ */
 function sendOrder() {
-  const s = cartShop(); if (!s || !cart.lines.length) return;
+  const shop = cartShop(); if (!shop || !cart.lines.length) return;
   const name = (form.name || "").trim(), phoneRaw = (form.phone || "").trim(), phone = digits(phoneRaw);
   const addr = (form.addr || "").trim(), note = (form.note || "").trim();
   if (name.length < 2) return toast("اكتب اسمك الأول");
   if (phone.length < 10) return toast("رقم التليفون ناقص");
   if (addr.length < 5) return toast("اكتب العنوان بالتفصيل");
-  const sub = cartSub(), fee = cartFee(), total = sub + fee;
-  const lines = cart.lines.map(l => "• " + l.name + " × " + l.qty + " = " + money(l.price * l.qty)).join("\n");
+  const lines = cart.lines.map(line => "• " + line.name + " × " + line.qty).join("\n");
   const text = "🛵 طلب جديد – توصيل أبو حماد\n\n"
-    + "🏪 المطعم: " + s.name + "\n"
+    + "🏪 المطعم: " + shop.name + "\n"
     + lines + "\n\n"
-    + "المجموع: " + money(sub) + "\n"
-    + "التوصيل: " + money(fee) + "\n"
-    + "الإجمالي: " + money(total) + "\n\n"
     + "👤 الاسم: " + name + "\n"
     + "📞 التليفون: " + phoneRaw + "\n"
-    + "📍 العنوان: " + addr + (note ? "\n📝 ملاحظات: " + note : "") + "\n\n"
-    + "💵 الدفع كاش عند الاستلام";
-  const target = digits(s.phone) || digits(data.ownerWhatsApp);
+    + "📍 العنوان: " + addr + (note ? "\n📝 ملاحظات: " + note : "");
+  const target = digits(shop.phone) || digits(data.ownerWhatsApp);
   const url = "https://wa.me/" + target + "?text=" + encodeURIComponent(text);
   const orders = JSON.parse(localStorage.getItem(LS.orders) || "[]");
   orders.unshift({
-    shop: s.name,
-    items: cart.lines.map(l => l.qty + "× " + l.name).join(" • "),
-    total: total,
+    shop: shop.name,
+    items: cart.lines.map(line => line.qty + "× " + line.name).join(" • "),
     when: new Date().toLocaleString("ar-EG"),
     text: text
   });
   localStorage.setItem(LS.orders, JSON.stringify(orders.slice(0, 40)));
   window.open(url, "_blank");
   cart = { shopId: null, lines: [] }; saveCart();
-  successSheet(s, total, url);
+  successSheet(shop, url);
   render();
 }
-function successSheet(s, total, url) {
+function successSheet(shop, url) {
   document.getElementById("sheet").innerHTML = `<div class="overlay" onclick="closeSheet(event)"><div class="sheet">
     <div class="grab"></div>
     <div style="text-align:center;font-size:44px">✅</div>
     <h3 style="text-align:center">طلبك جاهز</h3>
-    <div class="sub" style="text-align:center">${esc(s.name)} • ${money(total)}<br>افتح واتساب ودوس إرسال عشان الطلب يوصل.</div>
+    <div class="sub" style="text-align:center">${esc(shop.name)}<br>افتح واتساب ودوس إرسال عشان الطلب يوصل.</div>
     <button class="primary wa" onclick="window.open('${url}','_blank')">افتح واتساب تاني</button>
     <button class="ghost" onclick="closeSheet();go('orders')">شوف طلباتي</button>
   </div></div>`;
@@ -470,12 +532,12 @@ function viewAdmin() {
   let body = "";
   if (tab === "shops") {
     body = `<div class="admin-list" style="margin-top:14px">
-      ${data.shops.map(s => `<div class="admin-row">
-        <div class="shop-ava" style="width:42px;height:42px;font-size:22px;border-radius:12px">${esc(s.emoji)}</div>
-        <div class="nm">${esc(s.name)}<small>${s.items.length} صنف • توصيل ${money(s.fee)} • ${s.open ? "مفتوح" : "مقفول"}</small></div>
+      ${data.shops.map(shop => `<div class="admin-row">
+        <div class="shop-ava" style="width:42px;height:42px;font-size:22px;border-radius:12px">${esc(shop.emoji)}</div>
+        <div class="nm">${esc(shop.name)}<small>${shop.items.length} صنف • ${shop.open ? "مفتوح" : "مقفول"}</small></div>
         <div class="row-actions">
-          <button class="icon-btn" onclick="editShop('${s.id}')">✏️</button>
-          <button class="icon-btn" onclick="delShop('${s.id}')">🗑️</button>
+          <button class="icon-btn" onclick="editShop('${shop.id}')">✏️</button>
+          <button class="icon-btn" onclick="delShop('${shop.id}')">🗑️</button>
         </div>
       </div>`).join("")}
     </div>
@@ -499,61 +561,60 @@ function viewAdmin() {
       <button class="ghost danger" onclick="resetData()">رجّع المطاعم الأصلية</button>
     </div>`;
   }
-  return `${topbar("إدارة التطبيق", "ضيف وعدّل المطاعم والأسعار")}
+  return `${topbar("إدارة التطبيق", "ضيف وعدّل المطاعم والأصناف")}
   <div class="seg" style="margin-top:14px">
     <button class="${tab === "shops" ? "on" : ""}" onclick="setTab('shops')">المطاعم</button>
     <button class="${tab === "settings" ? "on" : ""}" onclick="setTab('settings')">الإعدادات</button>
     <button class="${tab === "backup" ? "on" : ""}" onclick="setTab('backup')">نسخة</button>
   </div>${body}${cartbar()}${nav("admin")}`;
 }
+
 function setTab(t) { state.adminTab = t; render(); window.scrollTo(0, 0); }
 
 function viewShopEdit() {
-  const s = shopById(state.editShopId);
-  if (!s) { state.view = "admin"; return viewAdmin(); }
-  return `${topbar("تعديل: " + s.name, "الأصناف والأسعار", "go('admin')")}
+  const shop = shopById(state.editShopId);
+  if (!shop) { state.view = "admin"; return viewAdmin(); }
+  return `${topbar("تعديل: " + shop.name, "الأصناف والتفاصيل", "go('admin')")}
   <div style="padding:14px 14px 0">
     <div class="field row">
-      <div><label>اسم المطعم</label><input value="${esc(s.name)}" oninput="setS('name',this.value)"></div>
-      <div style="max-width:90px"><label>رمز</label><input value="${esc(s.emoji)}" oninput="setS('emoji',this.value)"></div>
+      <div><label>اسم المطعم</label><input value="${esc(shop.name)}" oninput="setS('name',this.value)"></div>
+      <div style="max-width:90px"><label>رمز</label><input value="${esc(shop.emoji)}" oninput="setS('emoji',this.value)"></div>
     </div>
-    <div class="field"><label>نوعه (مثلاً: فراخ مقرمشة)</label><input value="${esc(s.tag)}" oninput="setS('tag',this.value)"></div>
+    <div class="field"><label>نوعه (مثلاً: فراخ مقرمشة)</label><input value="${esc(shop.tag)}" oninput="setS('tag',this.value)"></div>
     <div class="field row">
-      <div><label>وقت التوصيل</label><input dir="ltr" value="${esc(s.time)}" oninput="setS('time',this.value)"></div>
-      <div><label>أقل طلب</label><input dir="ltr" inputmode="numeric" value="${esc(s.min)}" oninput="setS('min',this.value)"></div>
-    </div>
-    <div class="field row">
-      <div><label>سعر التوصيل</label><input dir="ltr" inputmode="numeric" value="${esc(s.fee)}" oninput="setS('fee',this.value)"></div>
-      <div><label>واتساب المطعم (اختياري)</label><input dir="ltr" inputmode="tel" value="${esc(s.phone)}" placeholder="2010..." oninput="setS('phone',this.value)"></div>
+      <div><label>وقت التوصيل</label><input dir="ltr" value="${esc(shop.time)}" oninput="setS('time',this.value)"></div>
+      <div><label>واتساب المطعم (اختياري)</label><input dir="ltr" inputmode="tel" value="${esc(shop.phone)}" placeholder="2010..." oninput="setS('phone',this.value)"></div>
     </div>
     <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700">
-      <input type="checkbox" ${s.open ? "checked" : ""} onchange="setS('open',this.checked)"> المطعم مفتوح
+      <input type="checkbox" ${shop.open ? "checked" : ""} onchange="setS('open',this.checked)"> المطعم مفتوح
     </label>
   </div>
-  <div class="sec-title"><span>الأصناف (${s.items.length})</span></div>
+  <div class="sec-title"><span>الأصناف (${shop.items.length})</span></div>
   <div class="admin-list">
-    ${s.items.map(it => `<div class="admin-row">
-      <div class="nm">${esc(it.name)}<small>${esc(it.cat)} • ${money(it.price)}</small></div>
+    ${shop.items.map(item => `<div class="admin-row">
+      <div class="nm">${esc(item.name)}<small>${esc(item.cat)}</small></div>
       <div class="row-actions">
-        <button class="icon-btn" onclick="itemSheet('${it.id}')">✏️</button>
-        <button class="icon-btn" onclick="delItem('${it.id}')">🗑️</button>
+        <button class="icon-btn" onclick="itemSheet('${item.id}')">✏️</button>
+        <button class="icon-btn" onclick="delItem('${item.id}')">🗑️</button>
       </div>
     </div>`).join("")}
   </div>
   <div style="padding:12px 14px 20px"><button class="primary" onclick="itemSheet()">＋ ضيف صنف</button></div>`;
 }
+
 function setS(k, v) {
   const s = shopById(state.editShopId); if (!s) return;
-  s[k] = (k === "min" || k === "fee") ? (Number(v) || 0) : v;
+  s[k] = v;
   saveData();
 }
 function newShop() {
-  const s = normalize({ shops: [{ name: "مطعم جديد", emoji: "🍽️", tag: "أكل", time: "30–45", min: 0, fee: 10, phone: "", open: true, items: [] }] }).shops[0];
-  s.id = uid(); s.items = [];
-  data.shops.push(s); saveData();
-  state.editShopId = s.id; state.view = "shopedit"; render(); window.scrollTo(0, 0);
-  toast("اكتب اسم المطعم والأسعار");
+  const shop = normalize({ shops: [{ name: "مطعم جديد", emoji: "🍽️", tag: "أكل", time: "30–45", phone: "", open: true, items: [] }] }).shops[0];
+  shop.id = uid(); shop.items = [];
+  data.shops.push(shop); saveData();
+  state.editShopId = shop.id; state.view = "shopedit"; render(); window.scrollTo(0, 0);
+  toast("اكتب اسم المطعم");
 }
+
 function editShop(id) { state.editShopId = id; state.view = "shopedit"; render(); window.scrollTo(0, 0); }
 function delShop(id) {
   const s = shopById(id); if (!s) return;
@@ -561,36 +622,34 @@ function delShop(id) {
   data.shops = data.shops.filter(x => x.id !== id); saveData(); render(); toast("اتحذف");
 }
 function itemSheet(id) {
-  const s = shopById(state.editShopId); if (!s) return;
-  const it = id ? s.items.find(i => i.id === id) : { name: "", price: "", desc: "", cat: "" };
+  const shop = shopById(state.editShopId); if (!shop) return;
+  const item = id ? shop.items.find(entry => entry.id === id) : { name: "", desc: "", cat: "" };
   document.getElementById("sheet").innerHTML = `<div class="overlay" onclick="closeSheet(event)"><div class="sheet">
     <div class="grab"></div>
     <h3>${id ? "تعديل صنف" : "صنف جديد"}</h3>
-    <div class="field"><label>اسم الصنف</label><input id="it-name" value="${esc(it.name)}" placeholder="مثلاً: فرخة مقرمشة"></div>
-    <div class="field row">
-      <div><label>السعر (ج.م)</label><input id="it-price" inputmode="numeric" value="${esc(it.price)}" placeholder="100"></div>
-      <div><label>القسم</label><input id="it-cat" value="${esc(it.cat)}" placeholder="الفراخ"></div>
-    </div>
-    <div class="field"><label>وصف (اختياري)</label><input id="it-desc" value="${esc(it.desc)}" placeholder="مع بطاطس وخبز"></div>
+    <div class="field"><label>اسم الصنف</label><input id="it-name" value="${esc(item.name)}" placeholder="مثلاً: فرخة مقرمشة"></div>
+    <div class="field"><label>القسم</label><input id="it-cat" value="${esc(item.cat)}" placeholder="الفراخ"></div>
+    <div class="field"><label>وصف (اختياري)</label><input id="it-desc" value="${esc(item.desc)}" placeholder="مع بطاطس وخبز"></div>
     <button class="primary" onclick="saveItem(${id ? "'" + id + "'" : "null"})">احفظ الصنف</button>
     ${id ? `<button class="ghost danger" onclick="delItem('${id}')">احذف الصنف</button>` : ""}
   </div></div>`;
 }
 function saveItem(id) {
-  const s = shopById(state.editShopId); if (!s) return;
-  const v = k => { const el = document.getElementById(k); return el ? el.value.trim() : ""; };
-  const name = v("it-name"), price = Number(v("it-price")) || 0, desc = v("it-desc"), cat = v("it-cat") || "الأكل";
+  const shop = shopById(state.editShopId); if (!shop) return;
+  const value = key => { const element = document.getElementById(key); return element ? element.value.trim() : ""; };
+  const name = value("it-name"), desc = value("it-desc"), category = value("it-cat") || "الأكل";
   if (!name) return toast("اكتب اسم الصنف");
   if (id) {
-    const it = s.items.find(i => i.id === id);
-    if (it) { it.name = name; it.price = price; it.desc = desc; it.cat = cat; }
+    const item = shop.items.find(entry => entry.id === id);
+    if (item) { item.name = name; item.desc = desc; item.cat = category; }
   } else {
-    s.items.push({ id: uid(), name: name, price: price, desc: desc, cat: cat });
+    shop.items.push({ id: uid(), name: name, desc: desc, cat: category });
   }
   saveData();
   document.getElementById("sheet").innerHTML = "";
   render(); toast("اتحفظ ✅");
 }
+
 function delItem(id) {
   const s = shopById(state.editShopId); if (!s) return;
   const it = s.items.find(i => i.id === id); if (!it) return;
@@ -612,13 +671,13 @@ async function copyData() {
 function importData() {
   try {
     const j = JSON.parse(document.getElementById("bk").value);
-    data = normalize(j); saveData(); render(); toast("البيانات اتحمّلت ✅");
+    data = normalize(mergeDefaultItems(j)); saveData(); render(); toast("البيانات اتحمّلت ✅");
   } catch (e) { toast("النص مش مظبوط"); }
 }
 function resetData() {
-  if (!confirm("ترجّع المطاعم والأسعار الأصلية؟ التعديلات هتتمسح.")) return;
+  if (!confirm("ترجّع المطاعم الأصلية؟ التعديلات هتتمسح.")) return;
   localStorage.removeItem(LS.data);
-  data = normalize(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  data = normalize(mergeDefaultItems(DEFAULT_DATA));
   saveData(); render(); toast("رجعت للأصل");
 }
 
