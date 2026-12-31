@@ -519,12 +519,12 @@ function viewShopEdit() {
     </div>
     <div class="field"><label>نوعه (مثلاً: فراخ مقرمشة)</label><input value="${esc(s.tag)}" oninput="setS('tag',this.value)"></div>
     <div class="field row">
-      <div><label>وقت التوصيل</label><input value="${esc(s.time)}" oninput="setS('time',this.value)"></div>
-      <div><label>أقل طلب</label><input inputmode="numeric" value="${esc(s.min)}" oninput="setS('min',this.value)"></div>
+      <div><label>وقت التوصيل</label><input dir="ltr" value="${esc(s.time)}" oninput="setS('time',this.value)"></div>
+      <div><label>أقل طلب</label><input dir="ltr" inputmode="numeric" value="${esc(s.min)}" oninput="setS('min',this.value)"></div>
     </div>
     <div class="field row">
-      <div><label>سعر التوصيل</label><input inputmode="numeric" value="${esc(s.fee)}" oninput="setS('fee',this.value)"></div>
-      <div><label>واتساب المطعم (اختياري)</label><input inputmode="tel" value="${esc(s.phone)}" placeholder="2010..." oninput="setS('phone',this.value)"></div>
+      <div><label>سعر التوصيل</label><input dir="ltr" inputmode="numeric" value="${esc(s.fee)}" oninput="setS('fee',this.value)"></div>
+      <div><label>واتساب المطعم (اختياري)</label><input dir="ltr" inputmode="tel" value="${esc(s.phone)}" placeholder="2010..." oninput="setS('phone',this.value)"></div>
     </div>
     <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700">
       <input type="checkbox" ${s.open ? "checked" : ""} onchange="setS('open',this.checked)"> المطعم مفتوح
