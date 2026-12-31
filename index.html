@@ -24,7 +24,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .search input{border:0;outline:0;flex:1;background:transparent;font-size:15px}
 .sec-title{margin:18px 16px 10px;font-size:14px;font-weight:800;color:#6b7280;display:flex;justify-content:space-between;align-items:center}
 .shops{padding:0 14px;display:grid;gap:12px}
-.shop-card{background:#fff;border-radius:18px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(17,24,39,.06);border:1px solid #f1f2f4}
+.shop-card{width:100%;text-align:right;font:inherit;background:#fff;border-radius:18px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(17,24,39,.06);border:1px solid #f1f2f4}
 .shop-card:active{transform:scale(.99)}
 .shop-ava{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none;background:linear-gradient(145deg,#fff7ed,#fed7aa)}
 .shop-main{flex:1;min-width:0}
@@ -255,7 +255,7 @@ function shopsHtml() {
   const q = state.q.trim();
   const list = data.shops.filter(s => !q || (s.name + " " + s.tag).toLowerCase().includes(q.toLowerCase()));
   if (!list.length) return `<div class="empty">مفيش مطعم بالاسم ده.<br>جرّب اسم تاني أو اكتب «فراخ».</div>`;
-  return list.map(s => `<div class="shop-card" onclick="openShop('${s.id}')">
+  return list.map(s => `<button class="shop-card" onclick="openShop('${s.id}')">
     <div class="shop-ava">${esc(s.emoji)}</div>
     <div class="shop-main">
       <div class="shop-name">${esc(s.name)} ${s.open ? "" : '<span class="chip red">مقفول</span>'}</div>
@@ -266,7 +266,7 @@ function shopsHtml() {
         <span class="chip">أقل طلب ${money(s.min)}</span>
       </div>
     </div>
-  </div>`).join("");
+  </button>`).join("");
 }
 
 function viewHome() {
